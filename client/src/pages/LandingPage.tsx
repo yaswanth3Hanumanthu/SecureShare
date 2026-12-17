@@ -314,7 +314,7 @@ export function LandingPage() {
                   Streaming Architecture
                 </h3>
                 <p className="mt-2 text-sm text-slate-600">
-                  Built to stream files up to 500 MB across Local, AWS S3, and GCP Cloud Storage
+                  Built to stream files up to 5 MB across Local, AWS S3, and GCP Cloud Storage
                   adapters without RAM bloat.
                 </p>
               </div>
@@ -323,7 +323,7 @@ export function LandingPage() {
                   Research Benchmark Ready
                 </h3>
                 <p className="mt-2 text-sm text-slate-600">
-                  Designed to evaluate security vs. transfer performance across 1 MB to 500 MB
+                  Designed to evaluate security vs. transfer performance across 1 MB to 5 MB
                   workloads.
                 </p>
               </div>

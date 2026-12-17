@@ -260,7 +260,7 @@ export function UploadSharePage() {
                 <p className="mt-1 text-xs text-slate-500">
                   {selectedFile
                     ? `${formatBytes(selectedFile.size)} · ${selectedFile.type || 'application/octet-stream'}`
-                    : 'Supports up to 500 MB streaming upload'}
+                    : 'Supports up to 5 MB streaming upload'}
                 </p>
               </div>
 

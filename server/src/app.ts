@@ -36,7 +36,7 @@ export function createApp(options: CreateAppOptions = {}) {
     }),
   );
 
-  if (env.NODE_ENV !== 'test') {
+  if (env.NODE_ENV === 'development') {
     app.use(morgan('dev'));
   }
 
@@ -48,6 +48,11 @@ export function createApp(options: CreateAppOptions = {}) {
   app.use('/api/files', createFileRouter(storageProvider, kmsProvider));
   app.use('/api/shares', createShareRouter(storageProvider, kmsProvider));
 
+  if (process.env.DEMO_CLIENT_DIR) {
+    const root = process.env.DEMO_CLIENT_DIR;
+    app.use(express.static(root));
+    app.get(/^(?!\/api(?:\/|$)).*/, (_req, res) => res.sendFile('index.html', { root }));
+  }
   app.use(notFoundHandler);
   app.use(errorHandler);
 

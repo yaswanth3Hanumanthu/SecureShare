@@ -27,3 +27,6 @@ logs/
 Thumbs.db
 .vscode/
 .idea/
+
+!server/src/providers/storage/
+!server/src/providers/storage/*.ts

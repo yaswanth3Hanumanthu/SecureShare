@@ -1,0 +1,36 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: secureshare-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - secureshare_mongo_data:/data/db
+
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: secureshare-server
+    restart: unless-stopped
+    depends_on:
+      - mongo
+    ports:
+      - "5000:5000"
+    environment:
+      NODE_ENV: development
+      PORT: 5000
+      MONGODB_URI: mongodb://mongo:27017/secureshare
+      JWT_SECRET: dev-change-this-secret-at-least-32-chars-long
+      JWT_EXPIRES_IN: 7d
+      CLIENT_ORIGIN: http://localhost:5173
+      STORAGE_PROVIDER: local
+      LOCAL_STORAGE_DIR: /app/storage
+      MAX_FILE_SIZE_MB: 500
+    volumes:
+      - secureshare_file_data:/app/storage
+
+volumes:
+  secureshare_mongo_data:
+  secureshare_file_data:

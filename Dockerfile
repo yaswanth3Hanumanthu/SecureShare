@@ -1,6 +1,7 @@
 FROM node:22-bookworm-slim AS build
 WORKDIR /app
 ENV MONGOMS_DISABLE_POSTINSTALL=1
+RUN npm install -g npm@11.19.1
 COPY client/package*.json ./client/
 COPY server/package*.json ./server/
 RUN npm --prefix client ci && npm --prefix server ci
